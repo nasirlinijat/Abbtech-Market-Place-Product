@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/v-0.1/tbl-brand/2026-04-25-create-brand.yaml
+  - include:
+      file: db/changelog/v-0.1/tbl-category/2026-04-25-create-category.yaml
+  - include:
+      file: db/changelog/v-0.1/tbl-item/2026-04-25-create-item.yaml
+  - include:
+      file: db/changelog/v-0.1/tbl-item/2026-05-02-create-item-details.yaml

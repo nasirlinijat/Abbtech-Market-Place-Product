@@ -1,0 +1,49 @@
+databaseChangeLog:
+  - logicalFilePath: 2026-05-02-create-item-details.yaml
+  - changeSet:
+      id: 1
+      author: codex
+      comment: Create item details table
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - not:
+            - tableExists:
+                tableName: item_details
+      changes:
+        - createTable:
+            tableName: item_details
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: barcode
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: manufacturer
+                  type: VARCHAR(255)
+              - column:
+                  name: warranty_period
+                  type: INT
+              - column:
+                  name: origin_country
+                  type: VARCHAR(255)
+              - column:
+                  name: item_id
+                  type: BIGINT
+                  constraints:
+                    unique: true
+
+        - addForeignKeyConstraint:
+            constraintName: fk_item_details_item
+            baseTableName: item_details
+            baseColumnNames: item_id
+            referencedTableName: item
+            referencedColumnNames: id
